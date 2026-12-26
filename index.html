@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>akiraxeno / Home — Android-разработчик</title>
+<meta name="description" content="Личная страница akiraxeno, Android-разработчика из Казани.">
+<link rel="icon" href="code-pink.svg">
+<script>
+{
+  const root=document.documentElement;
+  try { root.classList.toggle('light',localStorage.getItem('portfolio.theme')==='light'); } catch {}
+  // Start the saved theme before the stylesheets, then warm up its counterpart.
+  const art=root.classList.contains('light') ? ['morning','dusk'] : ['dusk','morning'];
+  art.forEach((name,i)=>{
+    const image=new Image();
+    image.fetchPriority=i===0?'high':'auto';
+    image.src=name+'.webp';
+    image.decode?.().catch(()=>{});
+  });
+}
+</script>
+<link rel="preload" href="latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+<script defer src="hero-motion.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="code" viewBox="0 0 40 36"><path fill="currentColor" d="M12 5 0 17v2l12 12 3.5-4L6 18l9.5-9zm16 0-3.5 4 9.5 9-9.5 9 3.5 4 12-12v-2zM21 2l-7 32h5l7-32z"/></symbol>
+</defs></svg>
+<header>
+<div class="wrap row">
+<a class="brand" href="#top" aria-label="akiraxeno / Home, в начало"><svg aria-hidden="true"><use href="#code"/></svg>akiraxeno<span class="home-label" lang="en">Home</span></a>
+<div class="tools">
+<button id="theme" class="round" aria-label="Включить светлую тему">
+<svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+<svg class="icon moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+</button>
+</div></div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="room" aria-hidden="true">
+<div id="laptop-stickers" hidden>
+<div class="winter-glass"></div>
+<div class="winter-fir"></div>
+<svg class="lid-doodles" viewBox="0 0 370 240" width="370" height="240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(44 48) skewX(13) rotate(-12) scale(1.5) translate(-16 -12)">
+<path fill="#a2dccc" stroke="#ffecdb" stroke-width="1.25" d="M1 21a15 15 0 0 1 7.7-12.8L5.8 3.1a1 1 0 1 1 1.7-1l3.1 4.9a15 15 0 0 1 10.8 0l3.1-4.9a1 1 0 1 1 1.7 1l-2.9 5.1A15 15 0 0 1 31 21Z"/>
+<g fill="#623566"><circle cx="9.5" cy="15.4" r="1.55"/><circle cx="22.5" cy="15.4" r="1.55"/></g>
+</g>
+<path d="M155 42C184 29 204 59 227 46S221 15 215 34S239 69 261 55" stroke="#ffd4c1" stroke-width="2.6" stroke-dasharray="4 7" opacity=".8"/>
+<g transform="translate(265 21) skewX(13) rotate(-6 25 22)" stroke="#ffdfd1" stroke-width="2.5">
+<path fill="#f7b1bf" d="M1 18 51 2 31 45 21 28Z"/>
+<path fill="#a86992" d="M21 28 51 2 17 23 13 37Z"/>
+</g>
+<path fill="#ffddb3" d="M84 22Q84 30 91 31Q84 32 84 40Q83 32 76 31Q83 30 84 22M306 177Q307 183 312 184Q307 185 306 191Q305 185 300 184Q305 183 306 177"/>
+</svg>
+<img class="travel-sticker" src="ozon-travel.webp" width="1367" height="1367" alt="">
+</div>
+<canvas id="studio-fx"></canvas>
+</div>
+<button hidden type="button" id="studio-motion" aria-label="Приостановить анимацию">
+<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="pause" d="M5 4h3v12H5zm7 0h3v12h-3z"/><path class="play" d="M6 3.5v13L16 10z"/></svg>
+</button>
+<div class="wrap intro">
+<div class="copy">
+<div class="role"><svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path d="M1 21a15 15 0 0 1 7.7-12.8L5.8 3.1a1 1 0 1 1 1.7-1L10.6 7a15 15 0 0 1 10.8 0l3.1-4.9a1 1 0 1 1 1.7 1l-2.9 5.1A15 15 0 0 1 31 21Z"/><g fill="var(--bg)"><circle cx="9.5" cy="15.4" r="1.55"/><circle cx="22.5" cy="15.4" r="1.55"/></g></svg>Android-разработчик</div>
+<h1 id="title">akiraxeno<svg viewBox="0 0 52 54" fill="none" aria-hidden="true"><path d="M12 47C11 37-4 13 8 6c10-6 15 6 16 13C31 6 42 4 46 11c7 13-20 24-34 36Z" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></svg></h1>
+<p>Привет из Казани!<br>Всё началось с одного промпта.<br>Остановиться пока не получилось</p>
+<div class="actions">
+<a class="btn primary" href="https://t.me/akiraxeno" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M21 3 3 10l7 3 3 7zM10 13 21 3"/></svg>Написать</a>
+</div>
+</div>
+</div></section>
+
+</main>
+
+</body></html>
